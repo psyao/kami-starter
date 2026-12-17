@@ -1,0 +1,31 @@
+# psyao/kami ADR 0041. No Composer entry: `laravel new` resolves a site's own lock. Pull requests target `next`, like every
+# starter pull request during a milestone (psyao/kami ADR 0039).
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: next
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    target-branch: next
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
