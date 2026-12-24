@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 // A SQLite file of its own: the suite runs in memory, where a database has one connection only.
 beforeEach(function (): void {
-    $this->file = (string) tempnam(sys_get_temp_dir(), 'kami-locks-');
+    $this->file = tempnam(sys_get_temp_dir(), 'kami-locks-');
     $sqlite = [...config('database.connections.sqlite'), 'url' => null, 'database' => $this->file];
     // The other one is another request, which does not wait for its turn.
     config(['database.connections.sqlite' => $sqlite, 'database.connections.other' => [...$sqlite, 'busy_timeout' => 0]]);
@@ -17,7 +17,7 @@ beforeEach(function (): void {
 afterEach(function (): void {
     DB::purge('sqlite');
     DB::purge('other');
-    array_map(unlink(...), glob("{$this->file}*"));
+    unlink($this->file);
 });
 
 it('takes the write lock as a transaction begins, before it has read or written anything', function (): void {
