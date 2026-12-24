@@ -40,10 +40,12 @@ return [
             'database' => env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
-            'busy_timeout' => null,
+            // A second write waits for the first. Without IMMEDIATE, a transaction that reads, then writes can fail at once with
+            // "database is locked"; without busy_timeout (in ms), a PHP process can stay busy for a minute waiting for the lock.
+            'busy_timeout' => 5000,
             'journal_mode' => null,
             'synchronous' => null,
-            'transaction_mode' => 'DEFERRED',
+            'transaction_mode' => 'IMMEDIATE',
         ],
 
         'mysql' => [
