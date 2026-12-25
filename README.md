@@ -34,5 +34,6 @@ To put the site online and deploy it again, follow [Kami's deployment guide](htt
 - `boost.json`: Kami's and Filament's guidelines and skills, preselected for `boost:install`, which the installer runs without prompting for them.
 - `lefthook.yml`, `pint.json`, `rector.php`, `phpstan.neon.dist`: Kami's rules and level, from the package. Hooks install with `composer install` once the site is a Git repository.
 - `tests/ArchTest.php`: Filament stays in `app/Filament`, `app/Providers/Filament` and the `User` model (its `FilamentUser` and MFA contracts), so a Filament major touches only them.
+- `tests/TestCase.php`: the tests get a `storage/` and a `public/` of their own under `storage/framework/testing/`, so they leave the site's `robots.txt`, sitemap and page cache alone (see [Kami's guide](https://github.com/psyao/kami/blob/main/docs/guide/existing-application.md#keep-your-tests-off-your-sites-files)).
 
 `composer analyse` runs Larastan, `composer test` the tests.
